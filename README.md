@@ -1,55 +1,89 @@
-import java.util.*;
+# Morse Code Calculator
 
-public class MorseCodeTranslator {
-    private static final Map<Character, String> MORSE_CODE_DICT = new HashMap<>();
-    private static final Map<String, Character> REVERSE_MORSE_CODE_DICT = new HashMap<>()
-    static {
-        String[][] morsePairs = {
-            {"A", ".-"}, {"B", "-..."}, {"C", "-.-."}, {"D", "-.."}, {"E", "."},
-            {"F", "..-."}, {"G", "--."}, {"H", "...."}, {"I", ".."}, {"J", ".---"},
-            {"K", "-.-"}, {"L", ".-.."}, {"M", "--"}, {"N", "-."}, {"O", "---"},
-            {"P", ".--."}, {"Q", "--.-"}, {"R", ".-."}, {"S", "..."}, {"T", "-"},
-            {"U", "..-"}, {"V", "...-"}, {"W", ".--"}, {"X", "-..-"}, {"Y", "-.--"},
-            {"Z", "--.."}, {"1", ".----"}, {"2", "..---"}, {"3", "...--"},
-            {"4", "....-"}, {"5", "....."}, {"6", "-...."}, {"7", "--..."},
-            {"8", "---.."}, {"9", "----."}, {"0", "-----"}, {" ", "/"}
-        };
-        for (String[] pair : morsePairs) {
-            char letter = pair[0].charAt(0);
-            String morse = pair[1];
-            MORSE_CODE_DICT.put(letter, morse);
-            REVERSE_MORSE_CODE_DICT.put(morse, letter);
-        }
-    }
-    public static String textToMorse(String text) {
-        StringBuilder morseCode = new StringBuilder();
-        for (char c : text.toUpperCase().toCharArray()) {
-            if (MORSE_CODE_DICT.containsKey(c)) {
-                morseCode.append(MORSE_CODE_DICT.get(c)).append(" ");
-            }
-        }
-        return morseCode.toString().trim();
-    }
-    public static String morseToText(String morse) {
-        StringBuilder text = new StringBuilder();
-        String[] morseWords = morse.split(" ");
-        for (String code : morseWords) {
-            if (REVERSE_MORSE_CODE_DICT.containsKey(code)) {
-                text.append(REVERSE_MORSE_CODE_DICT.get(code));
-            }
-        }
-        return text.toString();
-    }
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter text to convert to Morse code:");
-        String inputText = scanner.nextLine();
-        String morse = textToMorse(inputText);
-        System.out.println("Morse Code: " + morse);
+A Java-based console application that converts English text into
+Morse code and vice versa. It also supports arithmetic operations
+on numbers represented in Morse code.
 
-        System.out.println("Enter Morse code to convert to text (separate by spaces):");
-        String inputMorse = scanner.nextLine();
-        String decodedText = morseToText(inputMorse);
-        System.out.println("Decoded Text: " + decodedText);
-    }
-}
+## Features
+
+- English text to Morse code conversion
+- Morse code to English text conversion
+- Addition, subtraction, multiplication and integer division
+- HashMap-based character mapping
+- Input validation and exception handling
+- Interactive menu-driven interface
+
+## Technologies Used
+
+- Java
+- Java Collections Framework
+- HashMap
+- StringBuilder
+- Scanner
+- Exception Handling
+
+## Prerequisites
+
+- Java JDK 8 or above
+- Git (optional)
+
+## How to Run
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sanjunani/Morse-Code-Translator.git
+cd Morse-Code-Translator
+```
+
+Compile the Java program:
+
+```bash
+javac MorseCodeCalculator.java
+```
+
+Run the application:
+
+```bash
+java MorseCodeCalculator
+```
+
+## Sample Output
+
+### Text to Morse Code
+
+Input: HELLO
+
+Output: .... . .-.. .-.. ---
+
+### Morse Code to Text
+
+Input: ... --- ...
+
+Output: SOS
+
+### Arithmetic Operations
+
+First number: ..---
+
+Operator: +
+
+Second number: ...--
+
+Result: 5
+
+Morse Result: .....
+
+## Learning Outcomes
+
+- Understanding Java collections
+- Working with HashMap and StringBuilder
+- Implementing encoding and decoding algorithms
+- Handling invalid inputs and exceptions
+- Developing console-based Java applications
+
+## Author
+
+P R V M Sanjeev Kumar
+
+GitHub: https://github.com/sanjunani
