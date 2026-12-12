@@ -52,7 +52,7 @@ java MorseCodeCalculator
 
 ### Text to Morse Code
 
-Input: HELLO
+Input: SANJU
 
 Output: .... . .-.. .-.. ---
 
@@ -81,6 +81,10 @@ Morse Result: .....
 - Implementing encoding and decoding algorithms
 - Handling invalid inputs and exceptions
 - Developing console-based Java applications
+## Application Screenshot
+
+![Morse Code Calculator Output](output.png)
+
 
 ## Author
 
